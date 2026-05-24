@@ -1,0 +1,55 @@
+{
+  "name": "metro-mcp-plugin-lifecycle",
+  "version": "0.1.0",
+  "description": "metro-mcp plugin: own the Metro dev-server process — start/stop/restart with --reset-cache, bundle smoke check, duplicate-React diagnostics.",
+  "author": "Evgeny Novikov",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/novev9/metro-mcp-plugin-lifecycle.git"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "bun build ./src/index.ts --outfile ./dist/index.js --target node --external metro-mcp --external zod && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "bun run build"
+  },
+  "keywords": [
+    "metro-mcp",
+    "metro-mcp-plugin",
+    "metro",
+    "react-native",
+    "expo",
+    "mcp",
+    "lifecycle",
+    "dev-server",
+    "debugging"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "metro-mcp": ">=0.11.0",
+    "zod": ">=4.0.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.10",
+    "@types/node": "^20.0.0",
+    "metro-mcp": "^0.11.5",
+    "typescript": "^5.4.0",
+    "zod": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
