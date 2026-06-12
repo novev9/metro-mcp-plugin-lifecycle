@@ -67,15 +67,29 @@ export class LineRingBuffer {
   private lines: string[] = [];
   private remainder = '';
 
+  // Metro's bundling progress is \r-rewritten without a trailing \n. Without a
+  // cap, `remainder` grows for the whole bundling session and every push
+  // re-splits the accumulated string — O(n²) CPU burn (observed: 100% CPU,
+  // 400MB RSS after hours of --reset-cache). \r counts as a separator and the
+  // tail is hard-capped as a second line of defence.
+  private static readonly MAX_REMAINDER = 8 * 1024;
+
   constructor(private readonly capacity: number) {}
 
   push(chunk: string): void {
     const combined = this.remainder + chunk;
-    const parts = combined.split('\n');
+    const parts = combined.split(/\r\n|\n|\r/);
     this.remainder = parts.pop() ?? '';
+    if (this.remainder.length > LineRingBuffer.MAX_REMAINDER) {
+      this.lines.push(this.remainder);
+      this.remainder = '';
+    }
     for (const line of parts) {
       this.lines.push(line);
       if (this.lines.length > this.capacity) this.lines.shift();
+    }
+    if (this.lines.length > this.capacity) {
+      this.lines.splice(0, this.lines.length - this.capacity);
     }
   }
 

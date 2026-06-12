@@ -9,7 +9,7 @@ import { registerMetroGetStartLog } from './tools/get-start-log.js';
 
 export default definePlugin({
   name: 'lifecycle',
-  version: '0.1.0',
+  version: '0.1.1',
   description:
     'Own the Metro dev-server process: start/stop/restart with --reset-cache, bundle smoke check, duplicate-React diagnostics, and bounded start-log buffer.',
   async setup(ctx) {

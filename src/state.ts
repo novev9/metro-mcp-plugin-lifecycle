@@ -98,7 +98,11 @@ export async function deleteLock(cwdRealpath: string): Promise<void> {
  */
 export async function getPidStartTime(pid: number): Promise<number | null> {
   try {
-    const { stdout } = await execFileAsync('ps', ['-o', 'lstart=', '-p', String(pid)]);
+    // LC_ALL=C: `lstart` is rendered per LC_TIME; non-English locales produce
+    // dates `new Date()` can't parse, which would fail every ownership check.
+    const { stdout } = await execFileAsync('ps', ['-o', 'lstart=', '-p', String(pid)], {
+      env: { ...process.env, LC_ALL: 'C' },
+    });
     const trimmed = stdout.trim();
     if (!trimmed) return null;
     const ms = new Date(trimmed).getTime();
@@ -111,7 +115,9 @@ export async function getPidStartTime(pid: number): Promise<number | null> {
 /** Best-effort fetch of process command line for stronger ownership matching. */
 export async function getPidCommand(pid: number): Promise<string | null> {
   try {
-    const { stdout } = await execFileAsync('ps', ['-o', 'command=', '-p', String(pid)]);
+    const { stdout } = await execFileAsync('ps', ['-o', 'command=', '-p', String(pid)], {
+      env: { ...process.env, LC_ALL: 'C' },
+    });
     const trimmed = stdout.trim();
     return trimmed.length > 0 ? trimmed : null;
   } catch {

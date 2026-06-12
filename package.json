@@ -1,6 +1,6 @@
 {
   "name": "metro-mcp-plugin-lifecycle",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "metro-mcp plugin: own the Metro dev-server process — start/stop/restart with --reset-cache, bundle smoke check, duplicate-React diagnostics.",
   "author": "Evgeny Novikov",
   "repository": {
